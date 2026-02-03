@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Personal Expense Tracker</h1>
+            <p class="subtitle">Track your spending and manage your budget</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Manual Entry Section -->
+            <section class="card">
+                <h2>Add New Expense</h2>
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label for="description">Description:</label>
+                        <input type="text" id="description" required placeholder="e.g., Grocery shopping">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="amount">Amount ($):</label>
+                        <input type="number" id="amount" step="0.01" required placeholder="0.00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Category:</label>
+                        <select id="category" required>
+                            <option value="">Select a category</option>
+                            <option value="Food">Food & Dining</option>
+                            <option value="Transport">Transportation</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Bills">Bills & Utilities</option>
+                            <option value="Health">Health & Medical</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Date:</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Add Expense</button>
+                </form>
+            </section>
+
+            <!-- File Upload Section -->
+            <section class="card">
+                <h2>Upload Bank Statement (CSV)</h2>
+                <div class="upload-area">
+                    <input type="file" id="fileUpload" accept=".csv" style="display: none;">
+                    <button onclick="document.getElementById('fileUpload').click()" class="btn btn-secondary">
+                        📁 Choose CSV File
+                    </button>
+                    <p class="upload-hint">Expected format: Date, Description, Amount, Category</p>
+                    <p id="fileName" class="file-name"></p>
+                </div>
+            </section>
+
+            <!-- Summary Section -->
+            <section class="card">
+                <h2>Monthly Summary</h2>
+                <div class="summary-controls">
+                    <select id="monthFilter">
+                        <option value="all">All Time</option>
+                    </select>
+                </div>
+                <div id="summary" class="summary-grid">
+                    <div class="summary-item">
+                        <span class="summary-label">Total Spent:</span>
+                        <span class="summary-value" id="totalSpent">$0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Number of Expenses:</span>
+                        <span class="summary-value" id="expenseCount">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category Breakdown -->
+            <section class="card">
+                <h2>Spending by Category</h2>
+                <div id="categoryBreakdown"></div>
+            </section>
+
+            <!-- Expense List -->
+            <section class="card">
+                <h2>Recent Expenses</h2>
+                <div class="table-controls">
+                    <button onclick="clearAllExpenses()" class="btn btn-danger">Clear All Data</button>
+                    <button onclick="exportToCSV()" class="btn btn-secondary">Export to CSV</button>
+                </div>
+                <div id="expenseList" class="expense-list"></div>
+            </section>
+
+            <!-- Month Comparison -->
+            <section class="card">
+                <h2>Month Comparison</h2>
+                <div id="monthComparison"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
